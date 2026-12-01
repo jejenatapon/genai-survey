@@ -238,6 +238,7 @@ export default function App() {
             isSubmitting={isSubmitting}
             demographic={demographic}
             answers={answers}
+            isDemographicComplete={isDemographicComplete}
           />
         )}
 
@@ -278,16 +279,12 @@ export default function App() {
                   className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
                   <Check className="w-3.5 h-3.5" />
-                  <span>ตอบครบแล้ว ไปส่งแบบสอบถาม</span>
+                  <span>ตอบครบแล้ว ไปส่วนที่ 3</span>
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => setCurrentStep('suggestions')}
-                  className="px-3.5 py-1.5 text-slate-600 hover:text-slate-900 text-xs font-medium cursor-pointer"
-                >
-                  ข้ามไปสรุป ({answeredCount}/75)
-                </button>
+                <span className="text-xs text-slate-500">
+                  เหลืออีก {75 - answeredCount} ข้อ (กรุณาตอบให้ครบทุกข้อ)
+                </span>
               )}
             </div>
           </div>

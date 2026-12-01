@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { LikertRating } from '../types/survey';
 import { SURVEY_DIMENSIONS, SURVEY_QUESTIONS } from '../data/surveyData';
 import { LikertCard } from './LikertCard';
-import { ChevronDown, ChevronUp, ArrowRight, ArrowLeft } from 'lucide-react';
+import { ChevronDown, ChevronUp, ArrowRight, ArrowLeft, AlertCircle } from 'lucide-react';
 
 interface GridSurveyViewProps {
   answers: Record<number, LikertRating>;
@@ -25,8 +25,25 @@ export const GridSurveyView: React.FC<GridSurveyViewProps> = ({
     setCollapsedDims((prev) => ({ ...prev, [dimId]: !prev[dimId] }));
   };
 
-  const answeredCount = Object.keys(answers).length;
-  const isAllAnswered = answeredCount >= 75;
+  const missingQuestionIds = useMemo(() => {
+    return SURVEY_QUESTIONS.filter((q) => answers[q.id] === undefined).map((q) => q.id);
+  }, [answers]);
+
+  const answeredCount = 75 - missingQuestionIds.length;
+  const isAllAnswered = missingQuestionIds.length === 0;
+
+  const scrollToQuestion = (qId: number) => {
+    const q = SURVEY_QUESTIONS.find((item) => item.id === qId);
+    if (q && collapsedDims[q.dimensionId]) {
+      setCollapsedDims((prev) => ({ ...prev, [q.dimensionId]: false }));
+    }
+    setTimeout(() => {
+      const el = document.getElementById(`question-card-${qId}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 60);
+  };
 
   return (
     <div className="max-w-4xl mx-auto py-6 px-4">
@@ -121,7 +138,7 @@ export const GridSurveyView: React.FC<GridSurveyViewProps> = ({
                                 key={val}
                                 type="button"
                                 onClick={() => onBulkSetSub(sub.questionIds, val as LikertRating)}
-                                className="px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-white hover:bg-indigo-50 text-slate-600"
+                                className="px-2 py-0.5 text-[11px] font-medium rounded border border-slate-200 bg-white hover:bg-indigo-50 text-slate-600 cursor-pointer"
                               >
                                 {val}
                               </button>
@@ -150,8 +167,32 @@ export const GridSurveyView: React.FC<GridSurveyViewProps> = ({
         })}
       </div>
 
+      {/* Missing Questions Jump Bar */}
+      {!isAllAnswered && (
+        <div className="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs">
+          <div className="flex items-center gap-2 font-semibold mb-2">
+            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+            <span>
+              กรุณาตอบคำถามให้ครบทั้ง 75 ข้อก่อนไปส่วนที่ 3 (ยังเหลืออีก {missingQuestionIds.length} ข้อ — คลิกหมายเลขเพื่อข้ามไปยังข้อนั้น)
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto">
+            {missingQuestionIds.map((qId) => (
+              <button
+                key={qId}
+                type="button"
+                onClick={() => scrollToQuestion(qId)}
+                className="px-2 py-0.5 rounded bg-white border border-amber-300 hover:bg-amber-100 text-amber-800 font-mono text-[11px] cursor-pointer"
+              >
+                ข้อ {qId}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Bottom Navigation */}
-      <div className="mt-8 flex items-center justify-between pt-4 border-t border-slate-200">
+      <div className="mt-6 flex items-center justify-between pt-4 border-t border-slate-200">
         <button
           type="button"
           onClick={onBackToDemographic}
@@ -163,14 +204,19 @@ export const GridSurveyView: React.FC<GridSurveyViewProps> = ({
 
         <button
           type="button"
+          disabled={!isAllAnswered}
           onClick={onGoToSuggestions}
-          className={`px-8 py-3 rounded-xl text-sm font-medium transition-all cursor-pointer flex items-center gap-2 shadow-sm ${
+          className={`px-8 py-3 rounded-xl text-sm font-medium transition-all flex items-center gap-2 shadow-sm ${
             isAllAnswered
-              ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow'
-              : 'bg-slate-800 text-white hover:bg-slate-700'
+              ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow cursor-pointer'
+              : 'bg-slate-200 text-slate-400 cursor-not-allowed'
           }`}
         >
-          <span>ไปส่วนที่ 3 (ข้อเสนอแนะ) {answeredCount < 75 ? `(ตอบแล้ว ${answeredCount}/75)` : '✓'}</span>
+          <span>
+            {isAllAnswered
+              ? 'ไปส่วนที่ 3 (ข้อเสนอแนะ) ✓'
+              : `กรุณาตอบให้ครบ (${answeredCount}/75)`}
+          </span>
           <ArrowRight className="w-4 h-4" />
         </button>
       </div>

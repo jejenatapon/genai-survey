@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { LikertRating, SubDimension } from '../types/survey';
 import { SURVEY_DIMENSIONS, SURVEY_QUESTIONS } from '../data/surveyData';
 import { LikertCard } from './LikertCard';
-import { ArrowLeft, ArrowRight, CheckCircle2, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Zap, AlertCircle } from 'lucide-react';
 
 interface FocusSurveyViewProps {
   currentSubIndex: number;
@@ -30,7 +30,12 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
     dimensionNumber: number;
     subNumber: number;
   }[] = useMemo(() => {
-    const list: any[] = [];
+    const list: {
+      sub: SubDimension;
+      dimensionTitle: string;
+      dimensionNumber: number;
+      subNumber: number;
+    }[] = [];
     let count = 1;
     SURVEY_DIMENSIONS.forEach((dim) => {
       dim.subDimensions.forEach((sub) => {
@@ -52,13 +57,31 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
     return currentSub.questionIds.map((id) => SURVEY_QUESTIONS.find((q) => q.id === id)!);
   }, [currentSub]);
 
-  // Check if current 5 questions are complete
-  const isCurrentGroupComplete = currentSub.questionIds.every((id) => answers[id] !== undefined);
+  // First incomplete sub-dimension index (prevents skipping future unreached sections)
+  const firstIncompleteSubIndex = useMemo(() => {
+    const idx = allSubDimensions.findIndex((item) =>
+      item.sub.questionIds.some((qId) => answers[qId] === undefined)
+    );
+    return idx === -1 ? allSubDimensions.length - 1 : idx;
+  }, [allSubDimensions, answers]);
+
+  // Missing questions in the current 5-question group
+  const missingInCurrentGroup = useMemo(() => {
+    return currentSub.questionIds.filter((id) => answers[id] === undefined);
+  }, [currentSub, answers]);
+
+  const isCurrentGroupComplete = missingInCurrentGroup.length === 0;
   const totalSubCount = allSubDimensions.length; // 15
   const isLastSub = currentSubIndex === totalSubCount - 1;
 
-  // Total survey progress
+  // Total survey progress across all 75 questions
   const answeredTotal = Object.keys(answers).length;
+  const isAll75Complete = answeredTotal >= 75;
+
+  const handleGoToSub = (targetIdx: number) => {
+    onSetSubIndex(targetIdx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="max-w-3xl mx-auto py-6 px-4">
@@ -74,23 +97,31 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
         </span>
       </div>
 
-      {/* Progress pill indicator bar */}
+      {/* Progress pill indicator bar (cannot skip past firstIncompleteSubIndex) */}
       <div className="grid grid-cols-15 gap-1 mb-6">
         {allSubDimensions.map((item, idx) => {
           const isDone = item.sub.questionIds.every((qId) => answers[qId] !== undefined);
           const isCurrent = idx === currentSubIndex;
+          const isReachable = idx <= firstIncompleteSubIndex;
           return (
             <button
               key={item.sub.id}
               type="button"
-              onClick={() => onSetSubIndex(idx)}
-              title={`${item.subNumber}. ${item.sub.title}`}
-              className={`h-2 rounded-full transition-all cursor-pointer border-0 p-0 ${
+              disabled={!isReachable}
+              onClick={() => isReachable && handleGoToSub(idx)}
+              title={
+                isReachable
+                  ? `${item.subNumber}. ${item.sub.title}`
+                  : `กรุณาตอบหมวดที่ ${firstIncompleteSubIndex + 1} ให้ครบก่อน`
+              }
+              className={`h-2 rounded-full transition-all border-0 p-0 ${
                 isCurrent
-                  ? 'bg-indigo-600 ring-2 ring-indigo-200'
+                  ? 'bg-indigo-600 ring-2 ring-indigo-200 cursor-pointer'
                   : isDone
-                  ? 'bg-emerald-500'
-                  : 'bg-slate-200 hover:bg-slate-300'
+                  ? 'bg-emerald-500 hover:bg-emerald-600 cursor-pointer'
+                  : isReachable
+                  ? 'bg-slate-300 hover:bg-slate-400 cursor-pointer'
+                  : 'bg-slate-200 cursor-not-allowed opacity-60'
               }`}
             />
           );
@@ -128,7 +159,7 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
       </div>
 
       {/* List of 5 Questions in this Sub-dimension */}
-      <div className="space-y-3.5 mb-8">
+      <div className="space-y-3.5 mb-6">
         {currentQuestions.map((q, idx) => (
           <LikertCard
             key={q.id}
@@ -140,13 +171,42 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
         ))}
       </div>
 
+      {/* Validation Notice when current group or earlier groups are incomplete */}
+      {!isCurrentGroupComplete && (
+        <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+          <span>
+            กรุณาตอบคำถามให้ครบทั้ง 5 ข้อในหมวดนี้ก่อนไปต่อ (ยังเหลือข้อที่{' '}
+            <strong className="font-semibold">{missingInCurrentGroup.join(', ')}</strong>)
+          </span>
+        </div>
+      )}
+
+      {isLastSub && isCurrentGroupComplete && !isAll75Complete && (
+        <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+            <span>
+              ยังเหลือคำถามในหมวดก่อนหน้าที่ยังไม่ได้ตอบ (ตอบแล้ว {answeredTotal}/75 ข้อ)
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleGoToSub(firstIncompleteSubIndex)}
+            className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-medium text-xs cursor-pointer shrink-0"
+          >
+            ไปยังหมวดที่ยังไม่ครบ (หมวด {firstIncompleteSubIndex + 1})
+          </button>
+        </div>
+      )}
+
       {/* Navigation Buttons */}
       <div className="flex items-center justify-between pt-4 border-t border-slate-200">
         <button
           type="button"
           onClick={() => {
             if (currentSubIndex > 0) {
-              onSetSubIndex(currentSubIndex - 1);
+              handleGoToSub(currentSubIndex - 1);
             } else {
               onBackToDemographic();
             }
@@ -160,8 +220,13 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
         {isLastSub ? (
           <button
             type="button"
+            disabled={!isAll75Complete}
             onClick={onGoToSuggestions}
-            className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium shadow-sm transition-all cursor-pointer flex items-center gap-2"
+            className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 shadow-sm ${
+              isAll75Complete
+                ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'
+                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+            }`}
           >
             <span>ไปส่วนที่ 3 (ข้อเสนอแนะ)</span>
             <ArrowRight className="w-4 h-4" />
@@ -169,11 +234,12 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
         ) : (
           <button
             type="button"
-            onClick={() => onSetSubIndex(currentSubIndex + 1)}
-            className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all cursor-pointer flex items-center gap-2 shadow-sm ${
+            disabled={!isCurrentGroupComplete}
+            onClick={() => handleGoToSub(currentSubIndex + 1)}
+            className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 shadow-sm ${
               isCurrentGroupComplete
-                ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow'
-                : 'bg-slate-800 text-white hover:bg-slate-700'
+                ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow cursor-pointer'
+                : 'bg-slate-200 text-slate-400 cursor-not-allowed'
             }`}
           >
             <span>หมวดถัดไป ({currentSubIndex + 2}/15)</span>

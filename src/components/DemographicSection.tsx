@@ -185,15 +185,34 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
         </div>
       </div>
 
+      {/* Missing fields notice */}
+      {!isComplete && (
+        <div className="mt-6 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2">
+          <span>
+            กรุณาเลือกข้อมูลทั่วไปให้ครบทั้ง 5 ข้อก่อนกดปุ่มถัดไป (
+            {[
+              !data.gender && 'เพศ',
+              !data.age && 'อายุ',
+              !data.education && 'ระดับการศึกษา',
+              (!data.occupation || (data.occupation === 'อื่น ๆ' && !data.occupationOther?.trim())) && 'อาชีพ',
+              !data.income && 'รายได้เฉลี่ยต่อเดือน',
+            ]
+              .filter(Boolean)
+              .join(', ')}
+            )
+          </span>
+        </div>
+      )}
+
       {/* Advance Button */}
-      <div className="mt-8 flex justify-end">
+      <div className="mt-6 flex justify-end">
         <button
           type="button"
           onClick={onNext}
           disabled={!isComplete}
-          className={`px-8 py-3 rounded-xl font-medium text-sm flex items-center gap-2 transition-all cursor-pointer shadow-sm ${
+          className={`px-8 py-3 rounded-xl font-medium text-sm flex items-center gap-2 transition-all shadow-sm ${
             isComplete
-              ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow'
+              ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow cursor-pointer'
               : 'bg-slate-200 text-slate-400 cursor-not-allowed'
           }`}
         >

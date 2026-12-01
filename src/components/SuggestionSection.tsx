@@ -10,6 +10,7 @@ interface SuggestionSectionProps {
   isSubmitting: boolean;
   demographic: DemographicData;
   answers: Record<number, LikertRating>;
+  isDemographicComplete: boolean;
 }
 
 const QUICK_SUGGESTION_TAGS = [
@@ -28,9 +29,11 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
   isSubmitting,
   demographic,
   answers,
+  isDemographicComplete,
 }) => {
   const answeredCount = Object.keys(answers).length;
   const isAllAnswered = answeredCount >= 75;
+  const canSubmit = isAllAnswered && isDemographicComplete;
 
   const addTag = (text: string) => {
     if (suggestions.trim().length === 0) {
@@ -136,11 +139,13 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
         <button
           type="button"
           onClick={onSubmit}
-          disabled={isSubmitting || answeredCount === 0}
-          className={`px-8 py-3.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition-all cursor-pointer shadow-md ${
+          disabled={isSubmitting || !canSubmit}
+          className={`px-8 py-3.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition-all shadow-md ${
             isSubmitting
               ? 'bg-slate-400 text-white cursor-wait'
-              : 'bg-emerald-600 hover:bg-emerald-700 text-white hover:shadow-lg'
+              : canSubmit
+              ? 'bg-emerald-600 hover:bg-emerald-700 text-white hover:shadow-lg cursor-pointer'
+              : 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
           }`}
         >
           {isSubmitting ? (
