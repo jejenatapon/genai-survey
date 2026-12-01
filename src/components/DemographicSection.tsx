@@ -19,18 +19,18 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
   return (
     <div className="max-w-3xl mx-auto py-6 px-4">
       <div className="mb-6">
-        <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wide">ส่วนที่ 1 จาก 3</span>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</h2>
-        <p className="text-slate-500 text-sm mt-1">
+        <span className="text-sm font-semibold text-indigo-600 uppercase tracking-wide">ส่วนที่ 1 จาก 3</span>
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">ข้อมูลทั่วไปของผู้ตอบแบบสอบถาม</h2>
+        <p className="text-slate-600 text-base mt-1.5">
           คำชี้แจง: โปรดเลือกข้อความที่ตรงกับข้อมูลของท่านตามความเป็นจริง
         </p>
       </div>
 
       <div className="space-y-6">
         {/* 1. เพศ */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-            <User className="w-4 h-4 text-indigo-600" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+          <label className="flex items-center gap-2 text-base sm:text-lg font-semibold text-slate-900 mb-3.5">
+            <User className="w-5 h-5 text-indigo-600" />
             <span>1. เพศ</span>
             <span className="text-rose-500">*</span>
           </label>
@@ -42,7 +42,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
                   key={opt.value}
                   type="button"
                   onClick={() => onChange('gender', opt.value)}
-                  className={`py-3 px-4 rounded-lg text-sm font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`py-3.5 px-4 rounded-lg text-base font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
                     selected
                       ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -57,9 +57,9 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
         </div>
 
         {/* 2. อายุ */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-            <Calendar className="w-4 h-4 text-indigo-600" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+          <label className="flex items-center gap-2 text-base sm:text-lg font-semibold text-slate-900 mb-3.5">
+            <Calendar className="w-5 h-5 text-indigo-600" />
             <span>2. อายุ</span>
             <span className="text-rose-500">*</span>
           </label>
@@ -71,7 +71,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
                   key={opt.value}
                   type="button"
                   onClick={() => onChange('age', opt.value)}
-                  className={`py-3 px-3 rounded-lg text-sm font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`py-3.5 px-3 rounded-lg text-base font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
                     selected
                       ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -86,9 +86,9 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
         </div>
 
         {/* 3. ระดับการศึกษา */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-            <GraduationCap className="w-4 h-4 text-indigo-600" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+          <label className="flex items-center gap-2 text-base sm:text-lg font-semibold text-slate-900 mb-3.5">
+            <GraduationCap className="w-5 h-5 text-indigo-600" />
             <span>3. ระดับการศึกษา</span>
             <span className="text-rose-500">*</span>
           </label>
@@ -100,7 +100,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
                   key={opt.value}
                   type="button"
                   onClick={() => onChange('education', opt.value)}
-                  className={`py-3 px-3 rounded-lg text-sm font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`py-3.5 px-3 rounded-lg text-base font-medium border text-center transition-all cursor-pointer flex items-center justify-center gap-2 ${
                     selected
                       ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -115,9 +115,9 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
         </div>
 
         {/* 4. อาชีพ */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-            <Briefcase className="w-4 h-4 text-indigo-600" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+          <label className="flex items-center gap-2 text-base sm:text-lg font-semibold text-slate-900 mb-3.5">
+            <Briefcase className="w-5 h-5 text-indigo-600" />
             <span>4. อาชีพ</span>
             <span className="text-rose-500">*</span>
           </label>
@@ -129,7 +129,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
                   key={opt.value}
                   type="button"
                   onClick={() => onChange('occupation', opt.value)}
-                  className={`py-3 px-4 rounded-lg text-sm font-medium border text-left transition-all cursor-pointer flex items-center justify-between ${
+                  className={`py-3.5 px-4 rounded-lg text-base font-medium border text-left transition-all cursor-pointer flex items-center justify-between ${
                     selected
                       ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -149,16 +149,16 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
                 placeholder="โปรดระบุอาชีพของท่าน..."
                 value={data.occupationOther || ''}
                 onChange={(e) => onChange('occupationOther', e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                className="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base"
               />
             </div>
           )}
         </div>
 
         {/* 5. รายได้เฉลี่ยต่อเดือน */}
-        <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
-          <label className="flex items-center gap-2 text-sm font-semibold text-slate-900 mb-3">
-            <DollarSign className="w-4 h-4 text-indigo-600" />
+        <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 shadow-xs">
+          <label className="flex items-center gap-2 text-base sm:text-lg font-semibold text-slate-900 mb-3.5">
+            <DollarSign className="w-5 h-5 text-indigo-600" />
             <span>5. รายได้เฉลี่ยต่อเดือน</span>
             <span className="text-rose-500">*</span>
           </label>
@@ -170,7 +170,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
                   key={opt.value}
                   type="button"
                   onClick={() => onChange('income', opt.value)}
-                  className={`py-3 px-4 rounded-lg text-sm font-medium border text-left transition-all cursor-pointer flex items-center justify-between ${
+                  className={`py-3.5 px-4 rounded-lg text-base font-medium border text-left transition-all cursor-pointer flex items-center justify-between ${
                     selected
                       ? 'border-indigo-600 bg-indigo-50/50 text-indigo-900 shadow-xs'
                       : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
@@ -187,7 +187,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
 
       {/* Missing fields notice */}
       {!isComplete && (
-        <div className="mt-6 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center justify-between gap-2">
+        <div className="mt-6 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center justify-between gap-2">
           <span>
             กรุณาเลือกข้อมูลทั่วไปให้ครบทั้ง 5 ข้อก่อนกดปุ่มถัดไป (
             {[
@@ -210,7 +210,7 @@ export const DemographicSection: React.FC<DemographicSectionProps> = ({
           type="button"
           onClick={onNext}
           disabled={!isComplete}
-          className={`px-8 py-3 rounded-xl font-medium text-sm flex items-center gap-2 transition-all shadow-sm ${
+          className={`px-8 py-3.5 rounded-xl font-medium text-base flex items-center gap-2 transition-all shadow-sm ${
             isComplete
               ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow cursor-pointer'
               : 'bg-slate-200 text-slate-400 cursor-not-allowed'

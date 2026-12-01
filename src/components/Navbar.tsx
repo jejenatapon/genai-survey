@@ -32,13 +32,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </button>
 
-        <div className="flex items-center gap-2 bg-slate-100 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-700 shrink-0">
+        <div className="flex items-center gap-2 bg-slate-100 rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 shrink-0">
           <span className="hidden sm:inline">ความคืบหน้า</span>
           <span className="font-semibold text-indigo-600 tabular-nums">
             {answeredCount}/{totalQuestions}
           </span>
-          <span className="text-slate-400">({percent}%)</span>
-          <div className="w-14 h-2 bg-slate-200 rounded-full overflow-hidden ml-1">
+          <span className="text-slate-500">({percent}%)</span>
+          <div className="w-16 h-2.5 bg-slate-200 rounded-full overflow-hidden ml-1">
             <div
               className="h-full bg-indigo-600 transition-all duration-300"
               style={{ width: `${percent}%` }}

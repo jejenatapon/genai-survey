@@ -46,9 +46,9 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
   return (
     <div className="max-w-3xl mx-auto py-6 px-4">
       <div className="mb-6">
-        <span className="text-xs font-semibold text-indigo-600 uppercase tracking-wide">ส่วนที่ 3 จาก 3</span>
-        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-1">ข้อเสนอแนะเพิ่มเติม</h2>
-        <p className="text-slate-500 text-sm mt-1">
+        <span className="text-sm font-semibold text-indigo-600 uppercase tracking-wide">ส่วนที่ 3 จาก 3</span>
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">ข้อเสนอแนะเพิ่มเติม</h2>
+        <p className="text-slate-600 text-base mt-1.5">
           ท่านมีความคิดเห็น หรือข้อเสนอแนะเพิ่มเติมเกี่ยวกับการนำ Generative AI มาใช้ในการปฏิบัติงานอย่างไรบ้าง
         </p>
       </div>
@@ -56,7 +56,7 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
       {/* Suggestion Card */}
       <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs mb-6">
         <div className="mb-4">
-          <label className="block text-sm font-semibold text-slate-900 mb-2">
+          <label className="block text-base font-semibold text-slate-900 mb-2">
             ข้อเสนอแนะของท่าน (ไม่บังคับ)
           </label>
           <textarea
@@ -64,13 +64,13 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
             value={suggestions}
             onChange={(e) => onSuggestionChange(e.target.value)}
             placeholder="พิมพ์ความคิดเห็น ข้อเสนอแนะ หรือมุมมองของท่านที่ต้องการฝากถึงผู้วิจัย..."
-            className="w-full p-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm leading-relaxed"
+            className="w-full p-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base leading-relaxed"
           />
         </div>
 
         {/* Quick Tag Ideas */}
         <div>
-          <span className="text-xs text-slate-500 font-medium block mb-2">
+          <span className="text-sm text-slate-600 font-medium block mb-2.5">
             ตัวอย่างหัวข้อที่ผู้ตอบท่านอื่นสนใจ (คลิกเพื่อเพิ่มลงในข้อความ):
           </span>
           <div className="flex flex-wrap gap-2">
@@ -79,7 +79,7 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
                 key={idx}
                 type="button"
                 onClick={() => addTag(tag)}
-                className="text-xs py-1.5 px-3 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-600 transition-colors text-left cursor-pointer"
+                className="text-sm py-2 px-3.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition-colors text-left cursor-pointer"
               >
                 + {tag}
               </button>
@@ -89,15 +89,15 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
       </div>
 
       {/* Submission Audit Summary Card */}
-      <div className="bg-slate-50 rounded-xl border border-slate-200 p-5 mb-8">
-        <h3 className="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
-          <CheckCircle className="w-4 h-4 text-emerald-600" />
+      <div className="bg-slate-50 rounded-xl border border-slate-200 p-5 sm:p-6 mb-8">
+        <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+          <CheckCircle className="w-5 h-5 text-emerald-600" />
           <span>สรุปความพร้อมก่อนส่งแบบสอบถาม</span>
         </h3>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-slate-600">
-          <div className="p-3 bg-white rounded-lg border border-slate-200">
-            <span className="text-slate-400 block mb-0.5">ส่วนที่ 1 ข้อมูลทั่วไป</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-600">
+          <div className="p-3.5 bg-white rounded-lg border border-slate-200">
+            <span className="text-slate-500 block mb-1">ส่วนที่ 1 ข้อมูลทั่วไป</span>
             <span className="font-semibold text-slate-800">
               {demographic.gender && demographic.age && demographic.occupation
                 ? `${demographic.gender} · ${demographic.age} · ${demographic.occupation}`
@@ -105,8 +105,8 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
             </span>
           </div>
 
-          <div className="p-3 bg-white rounded-lg border border-slate-200">
-            <span className="text-slate-400 block mb-0.5">ส่วนที่ 2 ความคิดเห็น 75 ข้อ</span>
+          <div className="p-3.5 bg-white rounded-lg border border-slate-200">
+            <span className="text-slate-500 block mb-1">ส่วนที่ 2 ความคิดเห็น 75 ข้อ</span>
             <span
               className={`font-semibold ${
                 isAllAnswered ? 'text-emerald-600' : 'text-amber-600'
@@ -117,7 +117,7 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
           </div>
         </div>
 
-        <div className="mt-3 flex items-center gap-2 text-xs text-slate-600">
+        <div className="mt-3.5 flex items-center gap-2 text-sm text-slate-600">
           <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
           <span>
             คำตอบของท่านจะถูกบันทึกอย่างปลอดภัยและเก็บเป็นความลับเพื่อใช้ในงานวิจัยเท่านั้น
@@ -130,7 +130,7 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="px-4 py-2.5 text-slate-600 hover:text-slate-900 rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center gap-2 border border-slate-200"
+          className="px-4 py-3 text-slate-700 hover:text-slate-900 rounded-lg text-sm sm:text-base font-medium transition-colors cursor-pointer flex items-center gap-2 border border-slate-200"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>ย้อนกลับไปแก้ไขข้อก่อนหน้า</span>
@@ -140,7 +140,7 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
           type="button"
           onClick={onSubmit}
           disabled={isSubmitting || !canSubmit}
-          className={`px-8 py-3.5 rounded-xl font-medium text-sm sm:text-base flex items-center gap-2 transition-all shadow-md ${
+          className={`px-8 py-4 rounded-xl font-medium text-base sm:text-lg flex items-center gap-2 transition-all shadow-md ${
             isSubmitting
               ? 'bg-slate-400 text-white cursor-wait'
               : canSubmit
@@ -150,12 +150,12 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
         >
           {isSubmitting ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               <span>กำลังบันทึกข้อมูล...</span>
             </>
           ) : (
             <>
-              <Send className="w-4 h-4" />
+              <Send className="w-5 h-5" />
               <span>ยืนยันและส่งแบบสอบถาม</span>
             </>
           )}

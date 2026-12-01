@@ -175,34 +175,34 @@ export default function App() {
           <>
             {/* Floating View Mode Switcher */}
             <div className="max-w-3xl mx-auto px-4 pt-4 flex items-center justify-between">
-              <div className="flex items-center gap-1.5 p-1 bg-white rounded-lg border border-slate-200 shadow-xs text-xs">
+              <div className="flex items-center gap-1.5 p-1 bg-white rounded-lg border border-slate-200 shadow-xs text-sm">
                 <button
                   type="button"
                   onClick={() => setViewMode('focus')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3.5 py-2 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'focus'
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <Layers className="w-3.5 h-3.5" />
+                  <Layers className="w-4 h-4" />
                   <span>โหมดโฟกัสทีละหมวด (แนะนำ)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setViewMode('grid')}
-                  className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                  className={`px-3.5 py-2 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                     viewMode === 'grid'
                       ? 'bg-indigo-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <LayoutGrid className="w-4 h-4" />
                   <span>โหมดแสดงภาพรวมทั้งหมด</span>
                 </button>
               </div>
 
-              <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+              <span className="text-sm text-slate-500 font-medium hidden sm:inline">
                 บันทึกคำตอบอัตโนมัติ ✓
               </span>
             </div>
@@ -254,10 +254,10 @@ export default function App() {
 
       {/* Floating Bottom Helper in Likert Mode */}
       {currentStep === 'likert' && (
-        <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2.5 px-4 z-30 shadow-lg">
+        <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 py-3 px-4 z-30 shadow-lg">
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-xs">
-              <div className="w-24 sm:w-36 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div className="flex items-center gap-3 text-sm">
+              <div className="w-24 sm:w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-indigo-600 transition-all duration-300"
                   style={{ width: `${(answeredCount / 75) * 100}%` }}
@@ -266,7 +266,7 @@ export default function App() {
               <span className="font-semibold text-slate-700 tabular-nums">
                 {answeredCount}/75 ข้อ
               </span>
-              <span className="text-slate-400 hidden sm:inline">
+              <span className="text-slate-500 hidden sm:inline">
                 ({Math.round((answeredCount / 75) * 100)}%)
               </span>
             </div>
@@ -276,13 +276,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setCurrentStep('suggestions')}
-                  className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 cursor-pointer shadow-xs"
+                  className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
-                  <Check className="w-3.5 h-3.5" />
+                  <Check className="w-4 h-4" />
                   <span>ตอบครบแล้ว ไปส่วนที่ 3</span>
                 </button>
               ) : (
-                <span className="text-xs text-slate-500">
+                <span className="text-sm text-slate-600">
                   เหลืออีก {75 - answeredCount} ข้อ (กรุณาตอบให้ครบทุกข้อ)
                 </span>
               )}

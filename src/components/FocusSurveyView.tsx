@@ -86,14 +86,14 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
   return (
     <div className="max-w-3xl mx-auto py-6 px-4">
       {/* Top Breadcrumb & Step indicator */}
-      <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
+      <div className="flex items-center justify-between text-sm text-slate-600 mb-2.5">
         <div className="flex items-center gap-1.5 font-medium">
           <span className="text-indigo-600 font-semibold">
             ส่วนที่ 2 · ด้านที่ {currentItem.dimensionNumber}: {currentItem.dimensionTitle}
           </span>
         </div>
-        <span className="tabular-nums font-semibold text-slate-700">
-          หมวดที่ {currentSubIndex + 1} จาก {totalSubCount}
+        <span className="tabular-nums font-semibold text-slate-700 shrink-0 ml-2">
+          หมวดที่ {currentSubIndex + 1} / {totalSubCount}
         </span>
       </div>
 
@@ -114,7 +114,7 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
                   ? `${item.subNumber}. ${item.sub.title}`
                   : `กรุณาตอบหมวดที่ ${firstIncompleteSubIndex + 1} ให้ครบก่อน`
               }
-              className={`h-2 rounded-full transition-all border-0 p-0 ${
+              className={`h-2.5 rounded-full transition-all border-0 p-0 ${
                 isCurrent
                   ? 'bg-indigo-600 ring-2 ring-indigo-200 cursor-pointer'
                   : isDone
@@ -129,26 +129,26 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
       </div>
 
       {/* Sub-Dimension Title Banner */}
-      <div className="bg-white rounded-xl border border-slate-200 p-5 mb-5 shadow-xs">
+      <div className="bg-white rounded-xl border border-slate-200 p-5 sm:p-6 mb-5 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded">
               หัวข้อย่อย {currentSubIndex + 1}/15 (5 ข้อ)
             </span>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">
+            <h2 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2 leading-snug">
               {currentSub.title}
             </h2>
           </div>
 
           {/* Quick-fill helper */}
-          <div className="flex items-center gap-1.5 shrink-0 bg-slate-50 p-1.5 rounded-lg border border-slate-100">
-            <span className="text-[11px] text-slate-500 hidden sm:inline px-1">ตั้งค่าพร้อมกัน:</span>
+          <div className="flex items-center gap-1.5 shrink-0 bg-slate-50 p-2 rounded-lg border border-slate-100">
+            <span className="text-xs text-slate-600 hidden sm:inline px-1">ตั้งค่าพร้อมกัน:</span>
             {[3, 4, 5].map((val) => (
               <button
                 key={val}
                 type="button"
                 onClick={() => onBulkSetSub(currentSub.questionIds, val as LikertRating)}
-                className="px-2.5 py-1 text-xs font-medium rounded border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition-colors cursor-pointer"
+                className="px-3 py-1.5 text-sm font-medium rounded border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition-colors cursor-pointer"
                 title={`เลือกคะแนน ${val} ให้ทั้ง 5 ข้อในหมวดนี้`}
               >
                 {val} ★
@@ -156,10 +156,19 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
             ))}
           </div>
         </div>
+
+        {/* Clear readable legend especially helpful on mobile */}
+        <div className="mt-4 pt-3 border-t border-slate-100 text-xs sm:text-sm text-slate-600 flex flex-wrap gap-x-4 gap-y-1">
+          <span><strong>5</strong> = เห็นด้วยอย่างยิ่ง</span>
+          <span><strong>4</strong> = เห็นด้วย</span>
+          <span><strong>3</strong> = ปานกลาง</span>
+          <span><strong>2</strong> = ไม่เห็นด้วย</span>
+          <span><strong>1</strong> = ไม่เห็นด้วยอย่างยิ่ง</span>
+        </div>
       </div>
 
       {/* List of 5 Questions in this Sub-dimension */}
-      <div className="space-y-3.5 mb-6">
+      <div className="space-y-4 mb-6">
         {currentQuestions.map((q, idx) => (
           <LikertCard
             key={q.id}
@@ -173,8 +182,8 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
 
       {/* Validation Notice when current group or earlier groups are incomplete */}
       {!isCurrentGroupComplete && (
-        <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+        <div className="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-2.5">
+          <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
           <span>
             กรุณาตอบคำถามให้ครบทั้ง 5 ข้อในหมวดนี้ก่อนไปต่อ (ยังเหลือข้อที่{' '}
             <strong className="font-semibold">{missingInCurrentGroup.join(', ')}</strong>)
@@ -183,9 +192,9 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
       )}
 
       {isLastSub && isCurrentGroupComplete && !isAll75Complete && (
-        <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="mb-5 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
             <span>
               ยังเหลือคำถามในหมวดก่อนหน้าที่ยังไม่ได้ตอบ (ตอบแล้ว {answeredTotal}/75 ข้อ)
             </span>
@@ -193,7 +202,7 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
           <button
             type="button"
             onClick={() => handleGoToSub(firstIncompleteSubIndex)}
-            className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-medium text-xs cursor-pointer shrink-0"
+            className="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-lg font-medium text-sm cursor-pointer shrink-0"
           >
             ไปยังหมวดที่ยังไม่ครบ (หมวด {firstIncompleteSubIndex + 1})
           </button>
@@ -211,7 +220,7 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
               onBackToDemographic();
             }
           }}
-          className="px-4 py-2.5 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg text-sm font-medium transition-colors cursor-pointer flex items-center gap-2 border border-slate-200"
+          className="px-4 py-3 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg text-sm sm:text-base font-medium transition-colors cursor-pointer flex items-center gap-2 border border-slate-200"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>{currentSubIndex === 0 ? 'ย้อนกลับส่วนที่ 1' : 'หมวดก่อนหน้า'}</span>
@@ -222,7 +231,7 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
             type="button"
             disabled={!isAll75Complete}
             onClick={onGoToSuggestions}
-            className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 shadow-sm ${
+            className={`px-6 py-3 rounded-lg text-sm sm:text-base font-medium transition-all flex items-center gap-2 shadow-sm ${
               isAll75Complete
                 ? 'bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer'
                 : 'bg-slate-200 text-slate-400 cursor-not-allowed'
@@ -236,7 +245,7 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
             type="button"
             disabled={!isCurrentGroupComplete}
             onClick={() => handleGoToSub(currentSubIndex + 1)}
-            className={`px-6 py-2.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 shadow-sm ${
+            className={`px-6 py-3 rounded-lg text-sm sm:text-base font-medium transition-all flex items-center gap-2 shadow-sm ${
               isCurrentGroupComplete
                 ? 'bg-indigo-600 text-white hover:bg-indigo-700 hover:shadow cursor-pointer'
                 : 'bg-slate-200 text-slate-400 cursor-not-allowed'
@@ -250,14 +259,14 @@ export const FocusSurveyView: React.FC<FocusSurveyViewProps> = ({
 
       {/* Encouraging milestone message */}
       {answeredTotal >= 25 && answeredTotal < 50 && (
-        <div className="mt-6 p-3 rounded-xl bg-teal-50 border border-teal-100 text-teal-800 text-xs flex items-center gap-2">
-          <Zap className="w-4 h-4 text-teal-600 shrink-0" />
+        <div className="mt-6 p-3.5 rounded-xl bg-teal-50 border border-teal-100 text-teal-800 text-sm flex items-center gap-2">
+          <Zap className="w-5 h-5 text-teal-600 shrink-0" />
           <span>ผ่านหมวดที่ 1 (การรับรู้ประโยชน์) ครบ 25 ข้อแล้ว! ทำต่อไปอีกนิดกำลังจะถึงครึ่งทางแล้วครับ</span>
         </div>
       )}
       {answeredTotal >= 50 && (
-        <div className="mt-6 p-3 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-800 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
+        <div className="mt-6 p-3.5 rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-800 text-sm flex items-center gap-2">
+          <CheckCircle2 className="w-5 h-5 text-indigo-600 shrink-0" />
           <span>ยอดเยี่ยมมาก! ตอบครบ 50 ข้อแล้ว เหลือหมวดสุดท้าย (การยอมรับเทคโนโลยี) เท่านั้น</span>
         </div>
       )}

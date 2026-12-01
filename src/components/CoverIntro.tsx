@@ -26,39 +26,39 @@ export const CoverIntro: React.FC<CoverIntroProps> = ({
             <Sparkles className="w-8 h-8" />
           </div>
 
-          <p className="text-xs font-semibold tracking-wider text-indigo-600 uppercase mb-2">
+          <p className="text-sm font-semibold tracking-wider text-indigo-600 uppercase mb-2">
             งานวิจัยเชิงวิชาการ · Academic Survey 2026
           </p>
 
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 mb-4 text-balance">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 mb-5 leading-snug text-balance">
             {SURVEY_INTRO.topic}
           </h1>
 
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 text-pretty">
+          <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 text-pretty">
             {SURVEY_INTRO.description}
           </p>
 
           {/* 3 Pillars from PDF */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-100 transition-colors">
-              <span className="text-xs font-semibold text-indigo-600 block mb-1">ส่วนที่ 1</span>
-              <h3 className="text-sm font-bold text-slate-800 mb-1">ข้อมูลทั่วไป</h3>
-              <p className="text-xs text-slate-500">เพศ อายุ การศึกษา อาชีพ และระดับรายได้</p>
+              <span className="text-sm font-semibold text-indigo-600 block mb-1">ส่วนที่ 1</span>
+              <h3 className="text-base font-bold text-slate-800 mb-1">ข้อมูลทั่วไป</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">เพศ อายุ การศึกษา อาชีพ และระดับรายได้</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-100 transition-colors">
-              <span className="text-xs font-semibold text-teal-600 block mb-1">ส่วนที่ 2</span>
-              <h3 className="text-sm font-bold text-slate-800 mb-1">ข้อมูลความคิดเห็น</h3>
-              <p className="text-xs text-slate-500">ประโยชน์ ความง่าย และการยอมรับ GenAI (75 ข้อ)</p>
+              <span className="text-sm font-semibold text-teal-600 block mb-1">ส่วนที่ 2</span>
+              <h3 className="text-base font-bold text-slate-800 mb-1">ข้อมูลความคิดเห็น</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">ประโยชน์ ความง่าย และการยอมรับ GenAI (75 ข้อ)</p>
             </div>
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-indigo-100 transition-colors">
-              <span className="text-xs font-semibold text-violet-600 block mb-1">ส่วนที่ 3</span>
-              <h3 className="text-sm font-bold text-slate-800 mb-1">ข้อเสนอแนะ</h3>
-              <p className="text-xs text-slate-500">ข้อเสนอแนะเพิ่มเติมเพื่อพัฒนาการทำงาน</p>
+              <span className="text-sm font-semibold text-violet-600 block mb-1">ส่วนที่ 3</span>
+              <h3 className="text-base font-bold text-slate-800 mb-1">ข้อเสนอแนะ</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">ข้อเสนอแนะเพิ่มเติมเพื่อพัฒนาการทำงาน</p>
             </div>
           </div>
 
           {/* Trust & Engagement Features */}
-          <div className="flex flex-wrap items-center justify-center gap-6 py-4 border-y border-slate-100 text-xs text-slate-600 mb-8">
+          <div className="flex flex-wrap items-center justify-center gap-6 py-4 border-y border-slate-100 text-sm text-slate-600 mb-8">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
               <span>เก็บรักษาข้อมูลเป็นความลับ 100%</span>
@@ -77,10 +77,10 @@ export const CoverIntro: React.FC<CoverIntroProps> = ({
           <div className="flex items-center justify-center">
             <button
               onClick={onStart}
-              className="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-base sm:text-lg cursor-pointer"
             >
               <span>{hasDraft ? 'ทำแบบสอบถามต่อ (บันทึกค้างไว้)' : 'เริ่มทำแบบสอบถาม'}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" />
             </button>
           </div>
 
@@ -88,7 +88,7 @@ export const CoverIntro: React.FC<CoverIntroProps> = ({
             <div className="mt-4 text-center">
               <button
                 onClick={onClearDraft}
-                className="text-xs text-slate-400 hover:text-rose-500 underline border-0 bg-transparent cursor-pointer"
+                className="text-sm text-slate-500 hover:text-rose-500 underline border-0 bg-transparent cursor-pointer"
               >
                 ล้างคำตอบที่บันทึกค้างไว้แล้วเริ่มใหม่
               </button>

@@ -112,41 +112,41 @@ ${persona.tagline}
           <CheckCircle2 className="w-10 h-10" />
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-3">
           ส่งแบบสอบถามสำเร็จเรียบร้อยแล้ว
         </h2>
 
-        <p className="text-slate-600 text-sm max-w-lg mx-auto mb-6">
+        <p className="text-slate-600 text-base max-w-lg mx-auto mb-6 leading-relaxed">
           ขอขอบคุณที่ให้ความอนุเคราะห์ข้อมูลในครั้งนี้ ข้อมูลความคิดเห็นอันมีค่ายิ่งของท่านจะนำไปใช้เพื่อประโยชน์ทางการวิจัย
         </p>
 
         {/* Reference Code Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-8 bg-slate-50 border border-slate-200 text-slate-600">
-          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium mb-8 bg-slate-50 border border-slate-200 text-slate-700">
+          <ShieldCheck className="w-4 h-4 text-emerald-600" />
           <span>บันทึกข้อมูลคำตอบเรียบร้อยแล้ว</span>
-          <span className="text-slate-400 font-mono">({responseId})</span>
+          <span className="text-slate-400 font-mono text-xs">({responseId})</span>
         </div>
 
         {/* Persona Archetype Result Card */}
         <div className="text-left bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/40 rounded-xl border border-indigo-100 p-6 mb-8 shadow-xs">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-bold text-indigo-600 uppercase tracking-wider">
+            <span className="text-sm font-bold text-indigo-600 uppercase tracking-wider">
               ผลวิเคราะห์รูปแบบการใช้งานของท่าน
             </span>
             <span className="text-2xl">{persona.icon}</span>
           </div>
 
-          <h3 className="text-lg font-bold text-slate-900 mb-1.5">{persona.title}</h3>
-          <p className="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed">{persona.tagline}</p>
+          <h3 className="text-xl font-bold text-slate-900 mb-2">{persona.title}</h3>
+          <p className="text-sm sm:text-base text-slate-600 mb-5 leading-relaxed">{persona.tagline}</p>
 
           {/* 3 Dimension Score Bars */}
-          <div className="space-y-3 pt-3 border-t border-indigo-100/60">
+          <div className="space-y-3.5 pt-3 border-t border-indigo-100/60">
             <div>
-              <div className="flex justify-between text-xs font-medium mb-1">
+              <div className="flex justify-between text-sm font-medium mb-1.5">
                 <span className="text-slate-700">1. การรับรู้ถึงประโยชน์ (PU)</span>
                 <span className="text-indigo-600 font-bold tabular-nums">{puScore} / 5.00</span>
               </div>
-              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-indigo-600 transition-all duration-700"
                   style={{ width: `${(puScore / 5) * 100}%` }}
@@ -155,11 +155,11 @@ ${persona.tagline}
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-medium mb-1">
+              <div className="flex justify-between text-sm font-medium mb-1.5">
                 <span className="text-slate-700">2. การรับรู้ถึงความง่ายในการใช้งาน (PEOU)</span>
                 <span className="text-teal-600 font-bold tabular-nums">{peouScore} / 5.00</span>
               </div>
-              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-teal-500 transition-all duration-700"
                   style={{ width: `${(peouScore / 5) * 100}%` }}
@@ -168,11 +168,11 @@ ${persona.tagline}
             </div>
 
             <div>
-              <div className="flex justify-between text-xs font-medium mb-1">
+              <div className="flex justify-between text-sm font-medium mb-1.5">
                 <span className="text-slate-700">3. การยอมรับการใช้เทคโนโลยี (Acceptance)</span>
                 <span className="text-violet-600 font-bold tabular-nums">{accScore} / 5.00</span>
               </div>
-              <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div className="h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-violet-600 transition-all duration-700"
                   style={{ width: `${(accScore / 5) * 100}%` }}
@@ -186,17 +186,17 @@ ${persona.tagline}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             onClick={downloadPersonalSummary}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-5 py-3 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
           >
-            <Download className="w-3.5 h-3.5" />
+            <Download className="w-4 h-4" />
             <span>บันทึกผลสรุป (.txt)</span>
           </button>
 
           <button
             onClick={onReset}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors"
+            className="w-full sm:w-auto px-5 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="w-4 h-4" />
             <span>ทำแบบสอบถามชุดใหม่</span>
           </button>
         </div>
