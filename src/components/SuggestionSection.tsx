@@ -1,5 +1,5 @@
 import React from 'react';
-import { Send, ArrowLeft, Database, CheckCircle, Sparkles } from 'lucide-react';
+import { Send, ArrowLeft, ShieldCheck, CheckCircle } from 'lucide-react';
 import { DemographicData, LikertRating } from '../types/survey';
 
 interface SuggestionSectionProps {
@@ -10,7 +10,6 @@ interface SuggestionSectionProps {
   isSubmitting: boolean;
   demographic: DemographicData;
   answers: Record<number, LikertRating>;
-  isSheetsConfigured: boolean;
 }
 
 const QUICK_SUGGESTION_TAGS = [
@@ -29,7 +28,6 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
   isSubmitting,
   demographic,
   answers,
-  isSheetsConfigured,
 }) => {
   const answeredCount = Object.keys(answers).length;
   const isAllAnswered = answeredCount >= 75;
@@ -116,18 +114,11 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
           </div>
         </div>
 
-        {/* Integration Status notice */}
-        <div className="mt-3 flex items-center gap-2 text-xs text-slate-500">
-          <Database className="w-3.5 h-3.5 text-slate-400" />
-          {isSheetsConfigured ? (
-            <span className="text-emerald-700 font-medium">
-              ข้อมูลจะถูกบันทึกส่งตรงเข้า Google Sheets ของผู้วิจัยทันที
-            </span>
-          ) : (
-            <span>
-              ระบบจะบันทึกข้อมูลไว้ในฐานข้อมูลเบราว์เซอร์ พร้อมส่งออกเป็น CSV / Excel ได้ทันที
-            </span>
-          )}
+        <div className="mt-3 flex items-center gap-2 text-xs text-slate-600">
+          <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+          <span>
+            คำตอบของท่านจะถูกบันทึกอย่างปลอดภัยและเก็บเป็นความลับเพื่อใช้ในงานวิจัยเท่านั้น
+          </span>
         </div>
       </div>
 

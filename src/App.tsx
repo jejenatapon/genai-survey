@@ -4,13 +4,9 @@
  */
 
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
-import { DemographicData, LikertRating, SurveyResponsePayload } from './types/survey';
-import { SURVEY_QUESTIONS } from './data/surveyData';
+import { DemographicData, LikertRating } from './types/survey';
 import {
-  clearAllLocalResponses,
   clearDraft,
-  getAllLocalResponses,
-  getAppsScriptConfig,
   getDraft,
   saveDraft,
   submitSurvey,
@@ -22,14 +18,11 @@ import { FocusSurveyView } from './components/FocusSurveyView';
 import { GridSurveyView } from './components/GridSurveyView';
 import { SuggestionSection } from './components/SuggestionSection';
 import { CompletionModal } from './components/CompletionModal';
-import { AppsScriptModal } from './components/AppsScriptModal';
-import { ResearcherDashboard } from './components/ResearcherDashboard';
-import { LayoutGrid, Layers, Check, Database } from 'lucide-react';
+import { LayoutGrid, Layers, Check } from 'lucide-react';
 
 type SurveyStep = 'cover' | 'demographic' | 'likert' | 'suggestions' | 'completed';
 
 export default function App() {
-  const [currentTab, setCurrentTab] = useState<'survey' | 'dashboard'>('survey');
   const [currentStep, setCurrentStep] = useState<SurveyStep>('cover');
   const [viewMode, setViewMode] = useState<'focus' | 'grid'>('focus');
   const [currentSubIndex, setCurrentSubIndex] = useState(0);
@@ -51,18 +44,9 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionResult, setSubmissionResult] = useState<{
     responseId: string;
-    syncedToSheets: boolean;
-    message: string;
   } | null>(null);
 
-  // Apps Script modal & config
-  const [isAppsScriptModalOpen, setIsAppsScriptModalOpen] = useState(false);
-  const [appsScriptConfig, setAppsScriptConfig] = useState(getAppsScriptConfig());
-
-  // Researcher responses
-  const [responses, setResponses] = useState<SurveyResponsePayload[]>([]);
-
-  // Load draft & responses on mount
+  // Load draft on mount
   useEffect(() => {
     const draft = getDraft();
     if (draft && Object.keys(draft.answers || {}).length > 0) {
@@ -71,7 +55,6 @@ export default function App() {
       setAnswers(draft.answers || {});
       setSuggestions(draft.suggestions || '');
     }
-    setResponses(getAllLocalResponses());
   }, []);
 
   // Auto-save draft on changes
@@ -121,11 +104,8 @@ export default function App() {
       const result = await submitSurvey(demographic, answers, suggestions);
       setSubmissionResult({
         responseId: result.responseId,
-        syncedToSheets: result.syncedToSheets,
-        message: result.message,
       });
       setCurrentStep('completed');
-      setResponses(getAllLocalResponses());
       setHasDraftState(false);
     } catch (e: any) {
       console.error(e);
@@ -153,154 +133,126 @@ export default function App() {
     setHasDraftState(false);
   };
 
-  // Clear researcher data
-  const handleClearData = () => {
-    if (window.confirm('คุณต้องการรีเซ็ตข้อมูลตัวอย่างทั้งหมดใช่หรือไม่?')) {
-      clearAllLocalResponses();
-      setResponses([]);
-    }
-  };
-
   const answeredCount = Object.keys(answers).length;
-  const isSheetsConfigured = Boolean(
-    appsScriptConfig.webAppUrl && appsScriptConfig.webAppUrl.trim().startsWith('http')
-  );
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans">
-      {/* Navbar with 3-zone contract */}
       <Navbar
-        currentTab={currentTab}
-        setCurrentTab={setCurrentTab}
-        onOpenAppsScriptModal={() => setIsAppsScriptModalOpen(true)}
-        isSheetsConfigured={isSheetsConfigured}
+        onGoHome={() => {
+          if (currentStep !== 'completed') {
+            setCurrentStep('cover');
+          }
+        }}
         answeredCount={answeredCount}
         totalQuestions={75}
       />
 
-      {/* Main Container */}
       <main className="flex-1 pb-20">
-        {currentTab === 'dashboard' ? (
-          <ResearcherDashboard
-            responses={responses}
-            onClearData={handleClearData}
-            onOpenAppsScript={() => setIsAppsScriptModalOpen(true)}
+        {currentStep === 'cover' && (
+          <CoverIntro
+            onStart={() => {
+              if (isDemographicComplete) {
+                setCurrentStep('likert');
+              } else {
+                setCurrentStep('demographic');
+              }
+            }}
+            hasDraft={hasDraftState}
+            onClearDraft={handleReset}
           />
-        ) : (
+        )}
+
+        {currentStep === 'demographic' && (
+          <DemographicSection
+            data={demographic}
+            onChange={handleDemographicChange}
+            onNext={() => setCurrentStep('likert')}
+            isComplete={isDemographicComplete}
+          />
+        )}
+
+        {currentStep === 'likert' && (
           <>
-            {currentStep === 'cover' && (
-              <CoverIntro
-                onStart={() => {
-                  if (isDemographicComplete) {
-                    setCurrentStep('likert');
-                  } else {
-                    setCurrentStep('demographic');
-                  }
-                }}
-                hasDraft={hasDraftState}
-                onClearDraft={handleReset}
-                onOpenAppsScript={() => setIsAppsScriptModalOpen(true)}
-                isSheetsConfigured={isSheetsConfigured}
-              />
-            )}
+            {/* Floating View Mode Switcher */}
+            <div className="max-w-3xl mx-auto px-4 pt-4 flex items-center justify-between">
+              <div className="flex items-center gap-1.5 p-1 bg-white rounded-lg border border-slate-200 shadow-xs text-xs">
+                <button
+                  type="button"
+                  onClick={() => setViewMode('focus')}
+                  className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'focus'
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <Layers className="w-3.5 h-3.5" />
+                  <span>โหมดโฟกัสทีละหมวด (แนะนำ)</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setViewMode('grid')}
+                  className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
+                    viewMode === 'grid'
+                      ? 'bg-indigo-600 text-white shadow-xs'
+                      : 'text-slate-600 hover:text-slate-900'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>โหมดแสดงภาพรวมทั้งหมด</span>
+                </button>
+              </div>
 
-            {currentStep === 'demographic' && (
-              <DemographicSection
-                data={demographic}
-                onChange={handleDemographicChange}
-                onNext={() => setCurrentStep('likert')}
-                isComplete={isDemographicComplete}
-              />
-            )}
+              <span className="text-xs text-slate-500 font-medium hidden sm:inline">
+                บันทึกคำตอบอัตโนมัติ ✓
+              </span>
+            </div>
 
-            {currentStep === 'likert' && (
-              <>
-                {/* Floating View Mode Switcher */}
-                <div className="max-w-3xl mx-auto px-4 pt-4 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 p-1 bg-white rounded-lg border border-slate-200 shadow-xs text-xs">
-                    <button
-                      type="button"
-                      onClick={() => setViewMode('focus')}
-                      className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-                        viewMode === 'focus'
-                          ? 'bg-indigo-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <Layers className="w-3.5 h-3.5" />
-                      <span>โหมดโฟกัสทีละหมวด (แนะนำ)</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setViewMode('grid')}
-                      className={`px-3 py-1.5 rounded-md font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
-                        viewMode === 'grid'
-                          ? 'bg-indigo-600 text-white shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
-                      }`}
-                    >
-                      <LayoutGrid className="w-3.5 h-3.5" />
-                      <span>โหมดแสดงภาพรวมทั้งหมด</span>
-                    </button>
-                  </div>
-
-                  <span className="text-xs text-slate-500 font-medium hidden sm:inline">
-                    บันทึกคำตอบอัตโนมัติ ✓
-                  </span>
-                </div>
-
-                {viewMode === 'focus' ? (
-                  <FocusSurveyView
-                    currentSubIndex={currentSubIndex}
-                    onSetSubIndex={setCurrentSubIndex}
-                    answers={answers}
-                    onAnswerChange={handleAnswerChange}
-                    onBulkSetSub={handleBulkSetSub}
-                    onGoToSuggestions={() => setCurrentStep('suggestions')}
-                    onBackToDemographic={() => setCurrentStep('demographic')}
-                  />
-                ) : (
-                  <GridSurveyView
-                    answers={answers}
-                    onAnswerChange={handleAnswerChange}
-                    onGoToSuggestions={() => setCurrentStep('suggestions')}
-                    onBackToDemographic={() => setCurrentStep('demographic')}
-                    onBulkSetSub={handleBulkSetSub}
-                  />
-                )}
-              </>
-            )}
-
-            {currentStep === 'suggestions' && (
-              <SuggestionSection
-                suggestions={suggestions}
-                onSuggestionChange={setSuggestions}
-                onSubmit={handleSubmit}
-                onBack={() => setCurrentStep('likert')}
-                isSubmitting={isSubmitting}
-                demographic={demographic}
+            {viewMode === 'focus' ? (
+              <FocusSurveyView
+                currentSubIndex={currentSubIndex}
+                onSetSubIndex={setCurrentSubIndex}
                 answers={answers}
-                isSheetsConfigured={isSheetsConfigured}
+                onAnswerChange={handleAnswerChange}
+                onBulkSetSub={handleBulkSetSub}
+                onGoToSuggestions={() => setCurrentStep('suggestions')}
+                onBackToDemographic={() => setCurrentStep('demographic')}
               />
-            )}
-
-            {currentStep === 'completed' && submissionResult && (
-              <CompletionModal
-                responseId={submissionResult.responseId}
-                syncedToSheets={submissionResult.syncedToSheets}
-                message={submissionResult.message}
-                demographic={demographic}
+            ) : (
+              <GridSurveyView
                 answers={answers}
-                onReset={handleReset}
-                onGoToDashboard={() => setCurrentTab('dashboard')}
+                onAnswerChange={handleAnswerChange}
+                onGoToSuggestions={() => setCurrentStep('suggestions')}
+                onBackToDemographic={() => setCurrentStep('demographic')}
+                onBulkSetSub={handleBulkSetSub}
               />
             )}
           </>
         )}
+
+        {currentStep === 'suggestions' && (
+          <SuggestionSection
+            suggestions={suggestions}
+            onSuggestionChange={setSuggestions}
+            onSubmit={handleSubmit}
+            onBack={() => setCurrentStep('likert')}
+            isSubmitting={isSubmitting}
+            demographic={demographic}
+            answers={answers}
+          />
+        )}
+
+        {currentStep === 'completed' && submissionResult && (
+          <CompletionModal
+            responseId={submissionResult.responseId}
+            demographic={demographic}
+            answers={answers}
+            onReset={handleReset}
+          />
+        )}
       </main>
 
       {/* Floating Bottom Helper in Likert Mode */}
-      {currentTab === 'survey' && currentStep === 'likert' && (
+      {currentStep === 'likert' && (
         <div className="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-200 py-2.5 px-4 z-30 shadow-lg">
           <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-3 text-xs">
@@ -341,13 +293,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {/* Google Apps Script Modal */}
-      <AppsScriptModal
-        isOpen={isAppsScriptModalOpen}
-        onClose={() => setIsAppsScriptModalOpen(false)}
-        onConfigUpdated={() => setAppsScriptConfig(getAppsScriptConfig())}
-      />
     </div>
   );
 }

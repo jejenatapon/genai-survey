@@ -110,8 +110,7 @@ export async function submitSurvey(
     metrics,
   };
 
-  // Always save locally first (zero data loss guarantee)
-  saveLocalResponse(payload);
+  // Clear respondent draft after submission
   clearDraft();
 
   const config = getAppsScriptConfig();

@@ -1,26 +1,20 @@
 import React, { useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { CheckCircle2, Sparkles, BarChart2, RefreshCw, Download, Database } from 'lucide-react';
+import { CheckCircle2, RefreshCw, Download, ShieldCheck } from 'lucide-react';
 import { DemographicData, LikertRating } from '../types/survey';
 
 interface CompletionModalProps {
   responseId: string;
-  syncedToSheets: boolean;
-  message: string;
   demographic: DemographicData;
   answers: Record<number, LikertRating>;
   onReset: () => void;
-  onGoToDashboard: () => void;
 }
 
 export const CompletionModal: React.FC<CompletionModalProps> = ({
   responseId,
-  syncedToSheets,
-  message,
   demographic,
   answers,
   onReset,
-  onGoToDashboard,
 }) => {
   // Launch celebration confetti
   useEffect(() => {
@@ -126,10 +120,10 @@ ${persona.tagline}
           ขอขอบคุณที่ให้ความอนุเคราะห์ข้อมูลในครั้งนี้ ข้อมูลความคิดเห็นอันมีค่ายิ่งของท่านจะนำไปใช้เพื่อประโยชน์ทางการวิจัย
         </p>
 
-        {/* Sync Status Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-8 bg-slate-50 border border-slate-200">
-          <Database className="w-3.5 h-3.5 text-slate-500" />
-          <span>{message}</span>
+        {/* Reference Code Badge */}
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium mb-8 bg-slate-50 border border-slate-200 text-slate-600">
+          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+          <span>บันทึกข้อมูลคำตอบเรียบร้อยแล้ว</span>
           <span className="text-slate-400 font-mono">({responseId})</span>
         </div>
 
@@ -199,16 +193,8 @@ ${persona.tagline}
           </button>
 
           <button
-            onClick={onGoToDashboard}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors"
-          >
-            <BarChart2 className="w-3.5 h-3.5" />
-            <span>ดูแดชบอร์ดสถิติวิจัยรวม</span>
-          </button>
-
-          <button
             onClick={onReset}
-            className="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-medium flex items-center justify-center gap-2 cursor-pointer shadow-xs transition-colors"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             <span>ทำแบบสอบถามชุดใหม่</span>

@@ -1,21 +1,17 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck, Clock, Award, Sparkles, Database, Check } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Clock, Award, Sparkles } from 'lucide-react';
 import { SURVEY_INTRO } from '../data/surveyData';
 
 interface CoverIntroProps {
   onStart: () => void;
   hasDraft: boolean;
   onClearDraft: () => void;
-  onOpenAppsScript: () => void;
-  isSheetsConfigured: boolean;
 }
 
 export const CoverIntro: React.FC<CoverIntroProps> = ({
   onStart,
   hasDraft,
   onClearDraft,
-  onOpenAppsScript,
-  isSheetsConfigured,
 }) => {
   return (
     <div className="max-w-4xl mx-auto py-10 px-4 sm:px-6">
@@ -77,27 +73,14 @@ export const CoverIntro: React.FC<CoverIntroProps> = ({
             </div>
           </div>
 
-          {/* CTA Group */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+          {/* CTA */}
+          <div className="flex items-center justify-center">
             <button
               onClick={onStart}
               className="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-xl shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 text-sm sm:text-base cursor-pointer"
             >
               <span>{hasDraft ? 'ทำแบบสอบถามต่อ (บันทึกค้างไว้)' : 'เริ่มทำแบบสอบถาม'}</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={onOpenAppsScript}
-              className="w-full sm:w-auto px-6 py-3.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium rounded-xl transition-all flex items-center justify-center gap-2 text-sm cursor-pointer"
-            >
-              <Database className="w-4 h-4 text-slate-500" />
-              <span>ตั้งค่า Google Sheets</span>
-              {isSheetsConfigured ? (
-                <span className="inline-flex items-center gap-1 text-xs text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md font-medium">
-                  <Check className="w-3 h-3" /> เชื่อมแล้ว
-                </span>
-              ) : null}
             </button>
           </div>
 
