@@ -13,14 +13,6 @@ interface SuggestionSectionProps {
   isDemographicComplete: boolean;
 }
 
-const QUICK_SUGGESTION_TAGS = [
-  'อยากให้องค์กรสนับสนุนค่าลิขสิทธิ์เครื่องมือ GenAI สำหรับพนักงาน',
-  'ควรมีหลักสูตรอบรม Prompt Engineering สำหรับแต่ละสายงานโดยเฉพาะ',
-  'ต้องการแนวปฏิบัติด้านความปลอดภัยและความเป็นส่วนตัวของข้อมูล (Data Privacy) ที่ชัดเจน',
-  'ควรนำ GenAI มาเชื่อมต่อกับฐานข้อมูลความรู้ภายในองค์กรเพื่อค้นหาข้อมูลได้รวดเร็วขึ้น',
-  'อยากให้มีเวทีแลกเปลี่ยน Best Practice และ Use Case ระหว่างเพื่อนร่วมงาน',
-];
-
 export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
   suggestions,
   onSuggestionChange,
@@ -35,14 +27,6 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
   const isAllAnswered = answeredCount >= 75;
   const canSubmit = isAllAnswered && isDemographicComplete;
 
-  const addTag = (text: string) => {
-    if (suggestions.trim().length === 0) {
-      onSuggestionChange(text);
-    } else {
-      onSuggestionChange(suggestions + '\n' + text);
-    }
-  };
-
   return (
     <div className="max-w-3xl mx-auto py-6 px-4">
       <div className="mb-6">
@@ -55,7 +39,7 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
 
       {/* Suggestion Card */}
       <div className="bg-white rounded-xl border border-slate-200 p-6 shadow-xs mb-6">
-        <div className="mb-4">
+        <div>
           <label className="block text-base font-semibold text-slate-900 mb-2">
             ข้อเสนอแนะของท่าน (ไม่บังคับ)
           </label>
@@ -66,25 +50,6 @@ export const SuggestionSection: React.FC<SuggestionSectionProps> = ({
             placeholder="พิมพ์ความคิดเห็น ข้อเสนอแนะ หรือมุมมองของท่านที่ต้องการฝากถึงผู้วิจัย..."
             className="w-full p-4 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base leading-relaxed"
           />
-        </div>
-
-        {/* Quick Tag Ideas */}
-        <div>
-          <span className="text-sm text-slate-600 font-medium block mb-2.5">
-            ตัวอย่างหัวข้อที่ผู้ตอบท่านอื่นสนใจ (คลิกเพื่อเพิ่มลงในข้อความ):
-          </span>
-          <div className="flex flex-wrap gap-2">
-            {QUICK_SUGGESTION_TAGS.map((tag, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => addTag(tag)}
-                className="text-sm py-2 px-3.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 text-slate-700 transition-colors text-left cursor-pointer"
-              >
-                + {tag}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
